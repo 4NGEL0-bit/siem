@@ -1,0 +1,6 @@
+build/shots/
+build/test_*.py
+__pycache__/
+*.pyc
+.env
+*.keystore
