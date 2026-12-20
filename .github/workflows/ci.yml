@@ -1,0 +1,28 @@
+name: checks
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - name: Install linters
+        run: python -m pip install yamllint shellcheck-py
+      - name: YAML
+        run: yamllint -d "{extends: relaxed, rules: {line-length: disable}}" project/config
+      - name: Shell scripts
+        run: shellcheck project/scripts/*.sh
+      - name: Detection rules are valid JSON
+        run: for f in project/detection-rules/*.json; do python -m json.tool "$f" > /dev/null; done
+      - name: Suricata rules load
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y suricata
+          sudo suricata -T -c /etc/suricata/suricata.yaml -S project/config/suricata/local.rules
+      - name: Signatures fire as documented
+        run: sudo bash project/tests/check_signatures.sh

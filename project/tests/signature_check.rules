@@ -1,0 +1,11 @@
+# Original lab signatures (sid 91000xx), proposed fixes (920000x) and one control rule.
+# Replayed against tests/lab_requests.pcap by tests/check_signatures.sh.
+alert http any any -> 172.17.0.2 any (msg:"LAB XSS script tag"; flow:to_server; content:"%3Cscript%3E"; nocase; http_uri; sid:9100001; rev:2;)
+alert http any any -> 172.17.0.2 any (msg:"LAB XSS alert"; flow:to_server; content:"alert"; nocase; http_uri; sid:9100005; rev:1;)
+alert http any any -> 172.17.0.2 any (msg:"LAB SQLi UNION"; flow:to_server; content:"UNION"; nocase; http_uri; sid:9100002; rev:2;)
+alert http any any -> 172.17.0.2 any (msg:"LAB LFI traversal"; flow:to_server; content:"../"; http_uri; sid:9100004; rev:2;)
+alert http any any -> 172.17.0.2 any (msg:"LAB RCE semicolon"; flow:to_server; content:"127.0.0.1%3B"; nocase; http_uri; sid:9100006; rev:1;)
+alert http any any -> 172.17.0.2 any (msg:"FIXED XSS script tag decoded"; flow:to_server; http.uri; content:"<script"; nocase; sid:9200001; rev:1;)
+alert http any any -> 172.17.0.2 any (msg:"FIXED XSS script tag raw"; flow:to_server; http.uri.raw; content:"%3Cscript%3E"; nocase; sid:9200002; rev:1;)
+alert http any any -> 172.17.0.2 any (msg:"FIXED RCE body encoded"; flow:to_server; http.request_body; content:"127.0.0.1%3B"; nocase; sid:9200003; rev:1;)
+alert http any any -> 172.17.0.2 any (msg:"CONTROL RCE body decoded"; flow:to_server; http.request_body; content:"127.0.0.1;"; sid:9200004; rev:1;)
