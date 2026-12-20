@@ -1,0 +1,12 @@
+# Kibana 8.19.15 on the Kali WSL2 node.
+# Secrets are not stored in this file. Add them to the Kibana keystore:
+#   kibana-keystore add elasticsearch.password                     (kibana_system password)
+#   kibana-keystore add xpack.encryptedSavedObjects.encryptionKey  (32+ random characters)
+server.host: "0.0.0.0"
+server.port: 5601
+elasticsearch.hosts: ["https://localhost:9200"]
+elasticsearch.username: "kibana_system"
+# Lab shortcut: the node uses its self-signed certificate. Use certificateAuthorities in production.
+elasticsearch.ssl.verificationMode: none
+telemetry.enabled: false
+telemetry.optIn: false

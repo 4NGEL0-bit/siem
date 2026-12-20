@@ -1,0 +1,15 @@
+{
+  "name": "SecureBank — XSS Attack",
+  "description": "SecureBank SOC lab detection on Suricata alerts shipped by Filebeat.",
+  "type": "query",
+  "language": "kuery",
+  "index": [
+    "siem-lab-*"
+  ],
+  "query": "alert.signature:*XSS*",
+  "severity": "high",
+  "risk_score": 73,
+  "interval": "1m",
+  "from": "now-6m",
+  "enabled": true
+}

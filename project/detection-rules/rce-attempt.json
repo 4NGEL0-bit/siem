@@ -1,0 +1,15 @@
+{
+  "name": "SecureBank — RCE Attempt",
+  "description": "SecureBank SOC lab detection on Suricata alerts shipped by Filebeat.",
+  "type": "query",
+  "language": "kuery",
+  "index": [
+    "siem-lab-*"
+  ],
+  "query": "alert.signature:*RCE*",
+  "severity": "critical",
+  "risk_score": 99,
+  "interval": "1m",
+  "from": "now-6m",
+  "enabled": true
+}

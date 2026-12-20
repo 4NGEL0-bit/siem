@@ -1,0 +1,7 @@
+# Custom signatures loaded by Suricata 8.0.3 on the Kali node (docker0).
+# Source: /var/lib/suricata/rules/local.rules. Identifiers renamed for publication.
+alert http any any -> 172.17.0.2 any (msg:"LAB XSS script tag"; flow:to_server; content:"%3Cscript%3E"; nocase; http_uri; sid:9100001; rev:2;)
+alert http any any -> 172.17.0.2 any (msg:"LAB XSS alert"; flow:to_server; content:"alert"; nocase; http_uri; sid:9100005; rev:1;)
+alert http any any -> 172.17.0.2 any (msg:"LAB SQLi UNION"; flow:to_server; content:"UNION"; nocase; http_uri; sid:9100002; rev:2;)
+alert http any any -> 172.17.0.2 any (msg:"LAB LFI traversal"; flow:to_server; content:"../"; http_uri; sid:9100004; rev:2;)
+alert http any any -> 172.17.0.2 any (msg:"LAB RCE semicolon"; flow:to_server; content:"127.0.0.1%3B"; nocase; http_uri; sid:9100006; rev:1;)

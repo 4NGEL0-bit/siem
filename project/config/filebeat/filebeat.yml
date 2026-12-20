@@ -1,0 +1,23 @@
+# Filebeat 8.19.15 on the Kali WSL2 node: ships Suricata eve.json to Elasticsearch.
+# The password is read from the Filebeat keystore. Index name renamed for publication.
+filebeat.inputs:
+- type: log
+  enabled: true
+  paths:
+    - /tmp/suricata_kali/eve.json
+  json.keys_under_root: true
+  json.add_error_key: true
+  fields:
+    module: suricata
+  fields_under_root: true
+
+output.elasticsearch:
+  hosts: ["https://localhost:9200"]
+  username: "elastic"
+  password: "${ES_PWD}"   # filebeat keystore add ES_PWD
+  ssl.verification_mode: none   # lab shortcut: self-signed certificate
+  index: "siem-lab-%{+yyyy.MM.dd}"
+
+setup.ilm.enabled: false
+setup.template.name: "siem-lab"
+setup.template.pattern: "siem-lab-*"
